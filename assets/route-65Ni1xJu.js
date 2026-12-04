@@ -1,1 +1,0 @@
-import{i as e,n as t,r as n}from"./http-CZEMWeD3.js";import{c as r,h as i}from"./repo-DtiPIJcX.js";import{i as a,s as o}from"./schemas-odVUcaNS.js";async function s(s){let c=e(s);if(c)return c;let l=await n(s,e=>o({conferido:a()}).parse(e));return l instanceof Response?l:(r(l.conferido),t(i()))}export{s as PATCH};

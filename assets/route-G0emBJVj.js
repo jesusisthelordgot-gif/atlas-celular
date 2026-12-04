@@ -1,1 +1,0 @@
-import{i as e,n as t,r as n}from"./http-CZEMWeD3.js";import{v as r}from"./repo-DtiPIJcX.js";import{l as i,s as a}from"./schemas-odVUcaNS.js";async function o(o){let s=e(o);if(s)return s;let c=await n(o,e=>a({ponto_id:i().max(100).nullable()}).parse(e));return c instanceof Response?c:t({id:r(c.ponto_id)})}export{o as POST};
