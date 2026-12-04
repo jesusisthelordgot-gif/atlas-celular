@@ -1,1 +1,0 @@
-import{i as e,n as t,t as n}from"./http-CZEMWeD3.js";import{r}from"./backup-rCrGAkWH.js";async function i(i){let a=e(i);if(a)return a;let o=(await i.formData().catch(()=>null))?.get(`arquivo`);if(!(o instanceof File))return n(`Escolha o arquivo .zip do backup.`);let s=r(new Uint8Array(await o.arrayBuffer()));return s.ok?t(s):n(s.motivo)}export{i as POST};

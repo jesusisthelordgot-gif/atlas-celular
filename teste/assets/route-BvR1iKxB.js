@@ -1,1 +1,0 @@
-import{i as e,n as t,r as n}from"./http-CZEMWeD3.js";import{i as r}from"./cronograma-BIfnq1CO.js";import{i}from"./esquemas-BNOR2xgi.js";async function a(a){let o=e(a);if(o)return o;let s=await n(a,e=>i.parse(e));return s instanceof Response?s:(r(s),t({ok:!0}))}export{a as POST};
