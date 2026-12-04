@@ -1,1 +1,0 @@
-import{i as e,n as t,r as n,t as r}from"./http-CZEMWeD3.js";import{d as i,t as a}from"./repo-DVDR6ASz.js";import{s as o}from"./esquemas-BpD7PrBr.js";async function s(s){let c=e(s);if(c)return c;let l=await n(s,e=>o.parse(e));return l instanceof Response?l:a(l.material_id)?t(i(l)):r(`Material não encontrado.`,404)}export{s as POST};
