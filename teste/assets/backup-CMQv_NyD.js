@@ -1,1 +1,0 @@
-var e=()=>{},t=()=>[],n=()=>new Uint8Array,r=()=>({ok:!1,erro:`Indisponível no protótipo.`});export{r as i,n,t as r,e as t};

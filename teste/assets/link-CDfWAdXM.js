@@ -1,1 +1,0 @@
-import{n as e}from"./index-CmkxBvA6.js";var t=e();function n({href:e,children:n,prefetch:r,scroll:i,replace:a,...o}){let s=typeof e==`string`?e:e.pathname;return(0,t.jsx)(`a`,{href:s.startsWith(`/`)?`#`+s:s,...o,children:n})}export{n as t};

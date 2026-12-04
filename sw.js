@@ -1,6 +1,8 @@
 // Guarda o app no aparelho para funcionar sem internet. A versão é trocada a cada publicação.
-const VERSAO = "91e60102f000";
-const CACHE = "atlas-" + VERSAO;
+// O nome do cache NÃO começa com "atlas-": o app antigo (em antigo/) apaga os caches "atlas-*" que não são dele.
+const VERSAO = "a193c6f062d1";
+const PREFIXO = "aparelho-";
+const CACHE = PREFIXO + VERSAO;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -15,7 +17,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     (async () => {
-      for (const k of await caches.keys()) if (k !== CACHE && k.startsWith("atlas-")) await caches.delete(k);
+      for (const k of await caches.keys()) if (k !== CACHE && k.startsWith(PREFIXO)) await caches.delete(k);
       await self.clients.claim();
     })(),
   );
@@ -30,8 +32,8 @@ self.addEventListener("fetch", (e) => {
   if (r.method !== "GET") return;
   const u = new URL(r.url);
   if (u.origin !== self.location.origin) return;
-  // Testes publicados ao lado (ex.: teste/) têm vida própria: não respondê-los com o app
-  if (u.pathname.startsWith(new URL("teste/", self.registration.scope).pathname)) return;
+  // O app antigo (antigo/) e os testes publicados ao lado (teste/) têm vida própria: não respondê-los com o app
+  for (const d of ["antigo/", "teste/"]) if (u.pathname.startsWith(new URL(d, self.registration.scope).pathname)) return;
   e.respondWith(
     (async () => {
       const c = await caches.open(CACHE);
