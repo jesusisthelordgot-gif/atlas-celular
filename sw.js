@@ -1,5 +1,5 @@
 // Guarda o app no aparelho para funcionar sem internet. A versão é trocada a cada publicação.
-const VERSAO = "cf1f132f1c8a";
+const VERSAO = "91e60102f000";
 const CACHE = "atlas-" + VERSAO;
 
 self.addEventListener("install", (e) => {
@@ -30,6 +30,8 @@ self.addEventListener("fetch", (e) => {
   if (r.method !== "GET") return;
   const u = new URL(r.url);
   if (u.origin !== self.location.origin) return;
+  // Testes publicados ao lado (ex.: teste/) têm vida própria: não respondê-los com o app
+  if (u.pathname.startsWith(new URL("teste/", self.registration.scope).pathname)) return;
   e.respondWith(
     (async () => {
       const c = await caches.open(CACHE);

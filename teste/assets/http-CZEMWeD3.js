@@ -1,0 +1,1 @@
+var e=(e,t=200)=>Response.json(e,{status:t}),t=(e,t=400)=>Response.json({erro:e},{status:t}),n=e=>null;async function r(e,n){try{return n(await e.json())}catch(e){return t(e instanceof Error?`Dados inválidos: ${e.message.slice(0,200)}`:`Dados inválidos.`)}}export{n as i,e as n,r,t};
