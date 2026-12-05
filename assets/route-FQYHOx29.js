@@ -1,0 +1,1 @@
+import{i as e,n as t}from"./http-CZEMWeD3.js";import{o as n}from"./repo-CfyZdzg1.js";async function r(r,{params:i}){return e(r)||(n((await i).id),t({ok:!0}))}export{r as DELETE};
