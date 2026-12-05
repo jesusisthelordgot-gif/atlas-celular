@@ -1,0 +1,1 @@
+var e=`atlas-ia-ligada`,t=`atlas-ia-chave`;function n(){try{return{ligada:localStorage.getItem(e)===`1`,chave:localStorage.getItem(t)??``}}catch{return{ligada:!1,chave:``}}}function r(n){try{n.ligada!==void 0&&localStorage.setItem(e,n.ligada?`1`:`0`),n.chave!==void 0&&(n.chave?localStorage.setItem(t,n.chave):localStorage.removeItem(t))}catch{}}export{n,r as t};
