@@ -1,0 +1,1 @@
+import{i as e,n as t}from"./http-CZEMWeD3.js";import{n}from"./cartoes-C5lM-S6j.js";async function r(r,{params:i}){return e(r)||(n((await i).id),t({ok:!0}))}export{r as DELETE};
