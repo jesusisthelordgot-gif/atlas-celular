@@ -1,6 +1,6 @@
 // Guarda o app no aparelho para funcionar sem internet. A versão é trocada a cada publicação.
 // O nome do cache NÃO começa com "atlas-": o app antigo (em antigo/) apaga os caches "atlas-*" que não são dele.
-const VERSAO = "24033b7e59eb";
+const VERSAO = "6d3c62962173";
 const PREFIXO = "aparelho-";
 const CACHE = PREFIXO + VERSAO;
 
