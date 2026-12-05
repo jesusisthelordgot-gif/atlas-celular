@@ -1,8 +1,10 @@
 // Guarda o app no aparelho para funcionar sem internet. A versão é trocada a cada publicação.
 // O nome do cache NÃO começa com "atlas-": o app antigo (em antigo/) apaga os caches "atlas-*" que não são dele.
-const VERSAO = "fd25f1f6ec61";
+const VERSAO = "03bcfb27984e";
 const PREFIXO = "aparelho-";
 const CACHE = PREFIXO + VERSAO;
+// Leitor de fotos (OCR): guardado no primeiro uso e mantido entre versões (troque o número se os arquivos mudarem)
+const CACHE_OCR = "ocr-1";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -17,7 +19,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     (async () => {
-      for (const k of await caches.keys()) if (k !== CACHE && k.startsWith(PREFIXO)) await caches.delete(k);
+      for (const k of await caches.keys()) if ((k !== CACHE && k.startsWith(PREFIXO)) || (k !== CACHE_OCR && k.startsWith("ocr-"))) await caches.delete(k);
       await self.clients.claim();
     })(),
   );
@@ -36,6 +38,18 @@ self.addEventListener("fetch", (e) => {
   for (const d of ["antigo/", "teste/"]) if (u.pathname.startsWith(new URL(d, self.registration.scope).pathname)) return;
   e.respondWith(
     (async () => {
+      if (u.pathname.includes("/vendor/ocr/")) {
+        const o = await caches.open(CACHE_OCR);
+        const guardado = await o.match(r, { ignoreSearch: true, ignoreVary: true });
+        if (guardado) return guardado;
+        try {
+          const resp = await fetch(r);
+          if (resp.ok) await o.put(r, resp.clone());
+          return resp;
+        } catch {
+          return new Response("Sem conexão: o leitor de fotos ainda não foi guardado neste aparelho.", { status: 503 });
+        }
+      }
       const c = await caches.open(CACHE);
       const salvo = await c.match(r, { ignoreSearch: true, ignoreVary: true });
       if (salvo) return salvo;

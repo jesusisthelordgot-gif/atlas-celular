@@ -1,0 +1,1 @@
+import{i as e}from"./http-CZEMWeD3.js";import{n as t}from"./backup-DgD6_2V3.js";import{at as n}from"./repo-Dy_xAVoN.js";async function r(r){let i=e(r);if(i)return i;let a=await t();return new Response(new Blob([a]),{headers:{"content-type":`application/zip`,"content-disposition":`attachment; filename="atlas-backup-${n()}.zip"`,"cache-control":`no-store`}})}export{r as GET};
