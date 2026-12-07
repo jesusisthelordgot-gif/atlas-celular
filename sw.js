@@ -1,6 +1,6 @@
 // Guarda o app no aparelho para funcionar sem internet. A versão é trocada a cada publicação.
 // O nome do cache NÃO começa com "atlas-": o app antigo (em antigo/) apaga os caches "atlas-*" que não são dele.
-const VERSAO = "a2464c5eba06";
+const VERSAO = "0b750f29bb98";
 const PREFIXO = "aparelho-";
 const CACHE = PREFIXO + VERSAO;
 // Leitor de fotos (OCR): guardado no primeiro uso e mantido entre versões (troque o número se os arquivos mudarem)
