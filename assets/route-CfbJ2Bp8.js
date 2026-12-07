@@ -1,0 +1,1 @@
+import{i as e,n as t,r as n}from"./http-CZEMWeD3.js";import{V as r}from"./repo-Bo5JK4xV.js";import{r as i}from"./esquemas-IIq4Vv7d.js";async function a(a,{params:o}){let s=e(a);if(s)return s;let c=await n(a,e=>i.parse(e));return c instanceof Response?c:(r((await o).id,c.causa,c.acao),t({ok:!0}))}export{a as PATCH};
