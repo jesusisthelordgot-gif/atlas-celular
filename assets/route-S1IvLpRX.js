@@ -1,1 +1,0 @@
-import{i as e,n as t}from"./http-CZEMWeD3.js";import{N as n}from"./repo-Cv_YWX8u.js";async function r(r,{params:i}){return e(r)??t(n((await i).id))}export{r as GET};
