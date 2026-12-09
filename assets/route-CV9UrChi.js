@@ -1,0 +1,1 @@
+import{i as e,n as t,r as n,t as r}from"./http-CZEMWeD3.js";import{u as i}from"./erros-CJg1nqoH.js";import{d as a}from"./esquemas-BK-dUePb.js";async function o(o){let s=e(o);if(s)return s;let c=await n(o,e=>a.parse(e));if(c instanceof Response)return c;try{return t(i(c))}catch{return r(`Não dá para criar aqui: subtópicos não têm tópicos dentro.`)}}export{o as POST};
