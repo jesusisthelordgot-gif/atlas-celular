@@ -1,1 +1,0 @@
-import{i as e,n as t,r as n}from"./http-CZEMWeD3.js";import{m as r}from"./repo-BQJM2HnW.js";import{O as i}from"./esquemas-DPF8S0gd.js";async function a(a){let o=e(a);if(o)return o;let s=await n(a,e=>i.parse(e));return s instanceof Response?s:t({id:r(s)})}export{a as POST};

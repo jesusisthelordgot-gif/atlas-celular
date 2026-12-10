@@ -1,0 +1,1 @@
+import{i as e,n as t,r as n}from"./http-CZEMWeD3.js";import{s as r}from"./schemas-odVUcaNS.js";import{t as i}from"./classificar-BF4k-6gI.js";import{s as a}from"./esquemas-DPF8S0gd.js";async function o(o){let s=e(o);if(s)return s;let c=await n(o,e=>r({prova_id:a.optional()}).parse(e));return c instanceof Response?c:t({classificadas:i(c.prova_id)})}export{o as POST};
