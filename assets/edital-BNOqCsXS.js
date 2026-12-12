@@ -1,0 +1,1 @@
+var e={I:{nome:`Bloco I`,questoes:30,minimo:9},II:{nome:`Bloco II`,questoes:35,minimo:11},III:{nome:`Bloco III`,questoes:35,minimo:11}};export{e as t};
