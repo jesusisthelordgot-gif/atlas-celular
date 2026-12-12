@@ -1,5 +1,5 @@
 // Guarda o app no aparelho para funcionar sem internet. A versão é trocada a cada publicação.
-const VERSAO = "254fbeca67aa";
+const VERSAO = "95903c4f6c75";
 const CACHE = "atlas-" + VERSAO;
 
 self.addEventListener("install", (e) => {
