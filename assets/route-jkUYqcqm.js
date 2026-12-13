@@ -1,0 +1,1 @@
+import{i as e,n as t,r as n,t as r}from"./http-CZEMWeD3.js";import{n as i,q as a}from"./repo-CWk-W6e2.js";import{w as o}from"./esquemas-CkDTCBzg.js";async function s(s,{params:c}){let l=e(s);if(l)return l;let{id:u}=await c;if(!i(u))return r(`Ponto não encontrado.`,404);let d=await n(s,e=>o.parse(e));return d instanceof Response?d:(a(u,d),t({ok:!0}))}export{s as PUT};
