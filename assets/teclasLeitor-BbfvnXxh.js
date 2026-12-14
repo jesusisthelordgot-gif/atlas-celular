@@ -1,0 +1,1 @@
+import{t as e}from"./barraUnica-Do_qkg5c.js";var t=[];function n(e){return t=e.map(e=>e.toLowerCase()),()=>void(t=[])}var r=n=>!e()&&t.includes(n.toLowerCase()),i=()=>!e();export{n,r,i as t};
