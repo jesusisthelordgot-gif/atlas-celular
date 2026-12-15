@@ -1,0 +1,1 @@
+var e=`aparelho`,t=`neste aparelho`,n=`o PC`;export{t as n,n as r,e as t};

@@ -1,0 +1,1 @@
+import{o as e}from"./rolldown-runtime-BCiCTKAo.js";import{n as t,t as n}from"./jsx-runtime-BjLx7v8f.js";var r=e(t()),i=n();function a(e,t){let n=(0,r.lazy)(async()=>{let t=await e();return{default:`default`in t?t.default:t}});return function(e){return(0,i.jsx)(r.Suspense,{fallback:t?.loading?.()??null,children:(0,i.jsx)(n,{...e})})}}export{a as t};
