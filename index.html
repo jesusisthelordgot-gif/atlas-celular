@@ -3,8 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f3efe8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121010" media="(prefers-color-scheme: dark)" />
+    <!-- Link de revisão com o mesmo enquadramento do PC, inclusive em telas de toque.
+         Sem escala inicial fixa, o navegador enquadra toda a largura e permite ampliar. -->
+    <script>
+      if (new URLSearchParams(location.search).get("layout") === "desktop") {
+        document.querySelector('meta[name="viewport"]').content = "width=1440, viewport-fit=cover";
+      }
+    </script>
+    <meta name="theme-color" content="#111110" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icone-192.png" />
@@ -12,11 +18,11 @@
     <title>Atlas de estudos</title>
     <link rel="preload" href="./assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./assets/sqlite3-k2cTanUO.wasm.gz" as="fetch" crossorigin />
-    <script>(function(){var d=document.documentElement,m=window.matchMedia('(prefers-color-scheme: dark)');function s(){var t=null;try{t=localStorage.getItem('tema')}catch(e){}return t==='light'||t==='dark'?t:null}function a(){d.dataset.theme=s()||(m.matches?'dark':'light')}a();m.addEventListener&&m.addEventListener('change',function(){if(!s())a()})})();</script>
-    <script type="module" crossorigin src="/atlas-celular/assets/index-JEDxsJmP.js"></script>
+    <script>(function(){var d=document.documentElement,m=window.matchMedia('(prefers-color-scheme: dark)');function s(){var t=null;try{t=localStorage.getItem('tema')}catch(e){}return t==='sistema'?null:t==='light'?'light':'dark'}function a(){d.dataset.theme=s()||(m.matches?'dark':'light')}a();m.addEventListener&&m.addEventListener('change',function(){if(!s())a()})})();</script>
+    <script type="module" crossorigin src="/atlas-celular/assets/index-CFhQgFKT.js"></script>
     <link rel="modulepreload" crossorigin href="/atlas-celular/assets/rolldown-runtime-BCiCTKAo.js">
     <link rel="modulepreload" crossorigin href="/atlas-celular/assets/jsx-runtime-BjLx7v8f.js">
-    <link rel="stylesheet" crossorigin href="/atlas-celular/assets/index-CjXcrF0f.css">
+    <link rel="stylesheet" crossorigin href="/atlas-celular/assets/index-Bji-jSfX.css">
   </head>
   <body>
     <!-- Abertura: aparece já na primeira pintura, enquanto o banco do aparelho abre; o app a substitui -->

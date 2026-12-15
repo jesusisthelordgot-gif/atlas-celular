@@ -1,6 +1,6 @@
 // Guarda o app no aparelho para funcionar sem internet. A versão é trocada a cada publicação.
 // O nome do cache NÃO começa com "atlas-": o app antigo (em antigo/) apaga os caches "atlas-*" que não são dele.
-const VERSAO = "af57852d65a9";
+const VERSAO = "a5275aabcb5a";
 const PREFIXO = "aparelho-";
 const CACHE = PREFIXO + VERSAO;
 // Leitor de fotos (OCR): guardado no primeiro uso e mantido entre versões (troque o número se os arquivos mudarem)
@@ -11,7 +11,22 @@ self.addEventListener("install", (e) => {
     (async () => {
       const lista = await (await fetch("precache.json", { cache: "no-store" })).json();
       const c = await caches.open(CACHE);
-      await c.addAll(lista.map((f) => new Request(f, { cache: "reload" })));
+      // Arquivos com hash já baixados pela tela inicial podem vir do cache HTTP.
+      // Para o SQLite, guarde o binário a partir da cópia compactada, sem baixá-lo duas vezes.
+      const motor = lista.find((f) => /^assets\/sqlite3-.*\.wasm$/.test(f));
+      const compactado = motor && lista.includes(motor + ".gz") && typeof DecompressionStream !== "undefined";
+      const arquivos = lista.filter((f) => !compactado || f !== motor);
+      await c.addAll(arquivos.map((f) => new Request(f, { cache: f.startsWith("assets/") ? "default" : "reload" })));
+      if (compactado) {
+        try {
+          const gz = await c.match(motor + ".gz", { ignoreVary: true });
+          const dados = await new Response(gz.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+          if (!WebAssembly.validate(dados)) throw new Error("Motor inválido");
+          await c.put(motor, new Response(dados, { headers: { "content-type": "application/wasm" } }));
+        } catch {
+          await c.add(motor);
+        }
+      }
     })(),
   );
 });
