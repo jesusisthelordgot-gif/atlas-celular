@@ -1,1 +1,0 @@
-import{i as e,n as t,r as n}from"./http-CZEMWeD3.js";import{G as r,b as i}from"./repo-BIsE9_w1.js";import{i as a}from"./esquemas-TP46SUXO.js";async function o(o){let s=e(o);if(s)return s;let c=await n(o,e=>a.parse(e));return c instanceof Response?c:(r(c),t(i()))}async function s(n){return e(n)??t(i())}export{s as GET,o as PUT};
