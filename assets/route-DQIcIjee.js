@@ -1,0 +1,1 @@
+import{i as e,n as t}from"./http-CZEMWeD3.js";import{n}from"./cartoes-BQD8a-gG.js";import{o as r}from"./questoes-OZy6kut6.js";async function i(i){return e(i)||t({cartoes:n(),erros:r()})}export{i as GET};

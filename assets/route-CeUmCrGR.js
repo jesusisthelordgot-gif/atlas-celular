@@ -1,0 +1,1 @@
+import{i as e,n as t}from"./http-CZEMWeD3.js";import{a as n,o as r}from"./cartoes-BQD8a-gG.js";async function i(i){return e(i)||(new URL(i.url).searchParams.get(`todos`)?t(r()):t(n()))}export{i as GET};
