@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "Atlas de estudos",
   "short_name": "Atlas",
   "description": "Estudo para a magistratura, com os dados no próprio aparelho.",
@@ -7,6 +8,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
+  "categories": ["education", "productivity"],
+  "prefer_related_applications": false,
   "background_color": "#111110",
   "theme_color": "#111110",
   "icons": [
