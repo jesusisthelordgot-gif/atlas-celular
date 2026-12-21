@@ -1,0 +1,1 @@
+import{i as e,n as t,t as n}from"./http-CZEMWeD3.js";import{t as r}from"./visuais-DBoUCYG8.js";async function i(i,a){let o=e(i);if(o)return o;let s=r((await a.params).id);return s?t(s):n(`Imagem do cartão indisponível.`,404)}export{i as GET};

@@ -1,0 +1,1 @@
+var e=[`ambar`,`agua`,`coral`,`ameixa`,`azul`];function t(e,t){return`/cadernos/`+encodeURIComponent(e)+`?folha=`+encodeURIComponent(t)}var n=2e5;export{n,t as r,e as t};

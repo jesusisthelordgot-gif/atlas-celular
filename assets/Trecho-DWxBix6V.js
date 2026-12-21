@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BjLx7v8f.js";var t=e();function n({texto:e}){let n=e.split(/(⟦[^⟧]*⟧)/g);return(0,t.jsx)(t.Fragment,{children:n.map((e,n)=>e.startsWith(`⟦`)?(0,t.jsx)(`mark`,{className:`rounded-sm bg-marca px-0.5 text-marca-ink`,children:e.slice(1,-1)},n):(0,t.jsx)(`span`,{children:e},n))})}export{n as t};

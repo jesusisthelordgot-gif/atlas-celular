@@ -1,0 +1,1 @@
+var e=(e,t)=>`/cadernos/${encodeURIComponent(e)}?material=${encodeURIComponent(t.material)}&pagina=${t.pagina}`;function t(e){let t=/^cad:([a-f0-9-]{36}):([1-9]\d{0,5}):([pt])$/i.exec(e??``);return t?{caderno:t[1],pagina:Number(t[2]),citacao:t[3]===`t`}:null}export{t as n,e as t};
