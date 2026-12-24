@@ -1,0 +1,1 @@
+import{i as e,n as t}from"./http-CZEMWeD3.js";import{Y as n}from"./index-D8iuIgqk.js";async function r(r,{params:i}){return e(r)??t(n((await i).id))}export{r as GET};

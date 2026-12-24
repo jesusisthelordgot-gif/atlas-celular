@@ -1,1 +1,0 @@
-function e(e){let t=Math.max(0,Math.round(e));if(t<60)return`${t} min`;let n=Math.floor(t/60),r=t%60;return r?`${n} h ${String(r).padStart(2,`0`)}`:`${n} h`}function t(e){let t=Math.max(0,Math.round(e));return t<60?`${t} s`:`${Math.floor(t/60)} min ${String(t%60).padStart(2,`0`)}`}export{t as n,e as t};
